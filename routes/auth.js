@@ -1,8 +1,10 @@
 const express = require('express');
-const { login } = require('../controllers/authController');
+const { loginByRole, registerCitizen, loginCitizen } = require('../controllers/authController');
 const router = express.Router();
 
-router.post('/officer/login', login);
-router.post('/admin/login', login);
+router.post('/officer/login', loginByRole('officer'));
+router.post('/admin/login', loginByRole('admin'));
+router.post('/citizen/login', loginCitizen);
+router.post('/citizen/register', registerCitizen);
 
 module.exports = router;

@@ -9,16 +9,20 @@ const userSchema = new mongoose.Schema({
   name: {
     type: String,
     required: true,
+    trim: true,
   },
   phone: {
     type: String,
     unique: true,
     sparse: true,
+    trim: true,
   },
   email: {
     type: String,
     unique: true,
     sparse: true,
+    trim: true,
+    lowercase: true,
   },
   passwordHash: {
     type: String,
@@ -27,7 +31,9 @@ const userSchema = new mongoose.Schema({
   department: {
     type: mongoose.Schema.Types.ObjectId,
     ref: 'Department',
-    required: true
+    required: function requiredDepartment() {
+      return this.role === 'officer';
+    },
   },
   badges: [String],
   points: {

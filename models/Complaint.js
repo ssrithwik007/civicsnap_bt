@@ -13,6 +13,16 @@ const complaintSchema = new mongoose.Schema({
   imageUrl: {
     type: String,
   },
+  attachments: [
+    {
+      fileUrl: {
+        type: String,
+      },
+      fileType: {
+        type: String,
+      },
+    },
+  ],
   description: {
     type: String,
   },
